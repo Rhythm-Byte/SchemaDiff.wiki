@@ -42,6 +42,7 @@ public String validateSyntax(String sql) {
     }
     return statement.toString();
 }
+```
 
 ## III. Security Measures
 
@@ -61,6 +62,7 @@ public void validateSafety(String sql) throws JSQLParserException {
     checkDropAndTruncateStatement(sql);
     checkUpdateAndDeleteStatement(sql);
 }
+```
 
 ### B. `checkUpdateAndDeleteStatement` Method
 
@@ -75,6 +77,7 @@ private void checkUpdateAndDeleteStatement(String sql) throws JSQLParserExceptio
         checkWhereClause(sql);
     }
 }
+```
 
 ### C. `checkDropAndTruncateStatement` Method
 
@@ -87,4 +90,5 @@ private void checkDropAndTruncateStatement(String sql) throws JSQLParserExceptio
         System.out.println("Execution of DROP and TRUNCATE statements is forbidden.");
     }
 }
+```
 
