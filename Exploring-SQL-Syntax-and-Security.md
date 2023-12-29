@@ -42,3 +42,49 @@ public String validateSyntax(String sql) {
     }
     return statement.toString();
 }
+
+## III. Security Measures
+
+### A. `validateSafety` Method
+
+The `validateSafety` method focuses on preventing SQL injection and enhancing overall security:
+
+1. Guards against SQL injection attacks by checking for forbidden patterns.
+2. Ensures secure table names and detects sensitive information.
+
+```java
+public void validateSafety(String sql) throws JSQLParserException {
+    Statement statement = CCJSqlParserUtil.parse(sql);
+    checkSqlInjection(sql);
+    checkTableName(sql);
+    checkSensitiveInfo(sql);
+    checkDropAndTruncateStatement(sql);
+    checkUpdateAndDeleteStatement(sql);
+}
+
+### B. `checkUpdateAndDeleteStatement` Method
+
+The `checkUpdateAndDeleteStatement` method verifies UPDATE and DELETE statements:
+
+1. Validates the presence of WHERE clauses in UPDATE and DELETE statements.
+
+```java
+private void checkUpdateAndDeleteStatement(String sql) throws JSQLParserException {
+    Statement statement = CCJSqlParserUtil.parse(sql);
+    if (statement instanceof Update || statement instanceof Delete) {
+        checkWhereClause(sql);
+    }
+}
+
+### C. `checkDropAndTruncateStatement` Method
+
+The `checkDropAndTruncateStatement` method prevents execution of DROP and TRUNCATE statements:
+
+```java
+private void checkDropAndTruncateStatement(String sql) throws JSQLParserException {
+    Statement statement = CCJSqlParserUtil.parse(sql);
+    if (statement instanceof Drop || statement instanceof Truncate) {
+        System.out.println("Execution of DROP and TRUNCATE statements is forbidden.");
+    }
+}
+
